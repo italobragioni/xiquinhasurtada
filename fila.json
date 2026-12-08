@@ -7,18 +7,47 @@
   "pulados_marca_de_terceiro": [],
   "editados_prontos": [],
   "a_importar": [
-    "DgldRypBLL4",
     "DgldOfuBoor",
-    "DgldM_IB3aN",
     "DgldKZ4hWE_",
     "DgldHbTh80g",
-    "Dgk55XkpHqI",
     "Dgk51v3pw3e",
-    "Dgk5xcSJ-sB",
-    "Dgk5thMp-u3",
-    "Dgk5qTmpyuY",
-    "DgkzFZvpaBs",
     "DgkzBI9BpGN"
   ],
-  "fonte_download": "Apify lance_api~instagram-reels-downloader-api -> link direto -> vidiq_video_upload(url)"
+  "fonte_download": "Apify lance_api~instagram-reels-downloader-api -> link direto -> vidiq_video_upload(url)",
+  "perfis_origem": [
+    "pinoquionatv",
+    "sigaogrinch",
+    "biscoitonoelito",
+    "oculto.spider",
+    "emiliasurtada365"
+  ],
+  "agendados_2026_12_08": [
+    "Dgk5xcSJ-sB",
+    "DgsMvg1iBaU",
+    "DgX-oL1xpKN",
+    "DgjkbswTlMt",
+    "DgldRypBLL4",
+    "DgsadM9CcTI",
+    "DgX9sClRlS-",
+    "DgkDGtxttEP",
+    "Dgk55XkpHqI",
+    "Dgsaf3ShqXk",
+    "DgaZ8a4xBE_",
+    "DgsXi2szeG4",
+    "DgldM_IB3aN",
+    "DgsM01RhWy6",
+    "DgX-Y6qxdjE",
+    "Dgk5thMp-u3",
+    "DgsMyiMhXho",
+    "DgX9gLfRtn5",
+    "Dgk5qTmpyuY",
+    "DgkzFZvpaBs"
+  ],
+  "pulados_cassino": [
+    "DgkRxWjNHmx",
+    "DgkRsaetiJA",
+    "DgkEC7RtDxF",
+    "Dgj3aRTNCmv"
+  ],
+  "nota": "Italo: todos os perfis de origem sao dele. So o @pinoquionatv e trocado; os outros @ ficam. Videos com cassino/slot sao pulados."
 }

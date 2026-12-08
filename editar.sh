@@ -9,7 +9,7 @@ FX=540; FW=1080; FH=1178
 FONTE="$(dirname "$0")/fonte.ttf"; ARROBA="${ARROBA:-@xiquinhasurtada}"   # moldura do template XIQUINHA SURTADA
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN")
 END=$(python3 -c "print(max(0.2, $DUR - 0.1))")
-CROP=$(python3 "$(dirname "$0")/detectar_area.py" "$IN"); [ -n "$CROP" ] && CROP="${CROP},"; echo "area: ${CROP:-video inteiro}"
+CROP="${CROP_FORCADO:-$(python3 "$(dirname "$0")/detectar_area.py" "$IN")}"; [ -n "$CROP" ] && CROP="${CROP},"; echo "area: ${CROP:-video inteiro}"
 # Marca d'água do @pinoquionatv: borra e põe o @ da Xiquinha no mesmo lugar
 read CX CY CW CH < <(python3 -c "
 import sys;c='${CROP%,}'
@@ -22,9 +22,10 @@ if [ -n "$MARCA" ]; then
   read MX MY MW MH MS <<< "$MARCA"; echo "marca pinoquionatv em $MX,$MY (score $MS) -> trocando pelo @"
   eval "$(python3 -I "$(dirname "$0")/posicao_marca.py" $CW $CH $MX $MY $MW $MH $FW $FH $FX)"
 fi
+FLIP="hflip"; [ -n "${SEM_ESPELHO:-}" ] && FLIP="null"   # SEM_ESPELHO=1 quando o video tem texto escrito
 HAS_AUDIO=$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$IN" | head -1)
 
-VF="[0:v]trim=start=0.1:end=${END},setpts=(PTS-STARTPTS)/1.1,${CROP}${DELOGO}hflip,\
+VF="[0:v]trim=start=0.1:end=${END},setpts=(PTS-STARTPTS)/1.1,${CROP}${DELOGO}${FLIP},\
 eq=contrast=1.06:saturation=1.15:brightness=0.01,\
 scale=w=${FW}*1.03:h=${FH}*1.03:force_original_aspect_ratio=increase,\
 crop=${FW}:${FH},setsar=1,fps=30[v];\
