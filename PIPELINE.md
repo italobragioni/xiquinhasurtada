@@ -1,6 +1,6 @@
 # Rotina diária @xiquinhasurtada
 
-Agenda 12 Reels por dia na @xiquinhasurtada (Instagram, vidIQ platformAccountId: ver `fila.json` → `conta_instagram`),
+Agenda 12 Reels por dia na @xiquinhasurtada (Instagram, vidIQ platformAccountId `29614883264813911`),
 às 10h, 11h, ..., 21h (America/Sao_Paulo, -03:00), com vídeos do perfil @pinoquionatv.
 
 Legenda padrão (exata):
