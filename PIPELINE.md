@@ -35,7 +35,10 @@ Legenda padrão (exata):
 6. Confira 1 frame de cada original (contact sheet). PULE e grave em `pulados_cassino`: vídeos com jogo de cassino/slot/aposta
    (ex.: "Gates of Olympus", "PRÊMIO R$", roleta). Pule também conteúdo impróprio.
 7. Edite: `./editar.sh entrada.mp4 videos/xiquinha_<shortcode>.mp4` (até 4 em paralelo).
-   - Só o @pinoquionatv é trocado pelo @xiquinhasurtada (automático). Os @ dos outros perfis ficam como estão.
+   - Todas as marcas d'água dos perfis do Italo são trocadas pelo @xiquinhasurtada no mesmo lugar (automático):
+     o script procura cada `marca_*.png` (@pinoquionatv, @biscoitonoelito, @emiliasurtada365, @comedia24hz).
+     Se aparecer um @ de perfil do Italo que ainda não tem referência, recorte a marca de um frame (tons de cinza,
+     na resolução original do Reel) e salve como `marca_<perfil>.png`. @oculto.spider não tem marca dentro do vídeo.
    - Vídeo com texto escrito (legenda, frase) → rode com `SEM_ESPELHO=1` para o texto não sair invertido.
    - Se o recorte automático pegar o cabeçalho do template de origem (nome/frase do perfil) ou cortar demais,
      rode de novo com `CROP_FORCADO=crop=W:H:X:Y` (ex.: oculto.spider `crop=720:860:0:410`).
@@ -54,5 +57,5 @@ Legenda padrão (exata):
     para o repositório não crescer demais.
 11. Mande ao Italo (SendUserMessage) um resumo curto: quantos agendados em cada lote, quantos pulados e por quê.
 
-Regras: gastar o mínimo (edição local com ffmpeg); nunca cobrir @ de outros perfis além do @pinoquionatv;
+Regras: gastar o mínimo (edição local com ffmpeg); trocar só os @ dos perfis do Italo (marca_*.png), nunca de terceiros;
 nunca publicar vídeo de cassino/aposta.

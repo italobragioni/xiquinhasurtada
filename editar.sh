@@ -10,28 +10,32 @@ FONTE="$(dirname "$0")/fonte.ttf"; ARROBA="${ARROBA:-@xiquinhasurtada}"   # mold
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN")
 END=$(python3 -c "print(max(0.2, $DUR - 0.1))")
 CROP="${CROP_FORCADO:-$(python3 "$(dirname "$0")/detectar_area.py" "$IN")}"; [ -n "$CROP" ] && CROP="${CROP},"; echo "area: ${CROP:-video inteiro}"
-# Marca d'água do @pinoquionatv: borra e põe o @ da Xiquinha no mesmo lugar
+# Marcas d'água dos perfis de origem (marca_*.png): borra cada uma e põe o @ da Xiquinha no mesmo lugar
 read CX CY CW CH < <(python3 -c "
 import sys;c='${CROP%,}'
 if c: w,h,x,y=c.split('=')[1].split(':');print(x,y,w,h)
 else: import subprocess;o=subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0','$IN'],capture_output=True,text=True).stdout.strip().split(',');print(0,0,o[0],o[1])")
-MARCA=$(python3 -I "$(dirname "$0")/achar_marca.py" "$IN" $CX $CY $CW $CH || true)
-DELOGO=""; TXT="x=(w-text_w)/2:y=${FX}+${FH}-text_h-36"; FS=40
-if [ "$MARCA" = "MOVEL" ]; then echo "PULAR: marca do pinoquionatv se mexe no video"; exit 3; fi
-if [ -n "$MARCA" ]; then
-  read MX MY MW MH MS <<< "$MARCA"; echo "marca pinoquionatv em $MX,$MY (score $MS) -> trocando pelo @"
-  eval "$(python3 -I "$(dirname "$0")/posicao_marca.py" $CW $CH $MX $MY $MW $MH $FW $FH $FX)"
+MARCAS=$(python3 -I "$(dirname "$0")/achar_marca.py" "$IN" $CX $CY $CW $CH || true)
+if [ "${MARCAS%% *}" = "MOVEL" ]; then echo "PULAR: marca ${MARCAS#MOVEL } se mexe no video"; exit 3; fi
+DELOGOS=""; DRAWS=""
+txt() { echo ",drawtext=fontfile=${FONTE}:text=${ARROBA}:fontsize=$1:fontcolor=white@0.85:shadowcolor=black@0.45:shadowx=2:shadowy=2:$2"; }
+if [ -n "$MARCAS" ]; then
+  while read MX MY MW MH MS MN; do
+    [ -z "$MX" ] && continue
+    echo "marca $MN em $MX,$MY (score $MS) -> trocando pelo @"
+    eval "$(python3 -I "$(dirname "$0")/posicao_marca.py" $CW $CH $MX $MY $MW $MH $FW $FH $FX)"
+    DELOGOS="${DELOGOS}${DELOGO}"; DRAWS="${DRAWS}$(txt "$FS" "$TXT")"
+  done <<< "$MARCAS"
 fi
+[ -z "$DRAWS" ] && DRAWS="$(txt 40 "x=(w-text_w)/2:y=${FX}+${FH}-text_h-36")"
 FLIP="hflip"; [ -n "${SEM_ESPELHO:-}" ] && FLIP="null"   # SEM_ESPELHO=1 quando o video tem texto escrito
 HAS_AUDIO=$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$IN" | head -1)
 
-VF="[0:v]trim=start=0.1:end=${END},setpts=(PTS-STARTPTS)/1.1,${CROP}${DELOGO}${FLIP},\
+VF="[0:v]trim=start=0.1:end=${END},setpts=(PTS-STARTPTS)/1.1,${CROP}${DELOGOS}${FLIP},\
 eq=contrast=1.06:saturation=1.15:brightness=0.01,\
 scale=w=${FW}*1.03:h=${FH}*1.03:force_original_aspect_ratio=increase,\
 crop=${FW}:${FH},setsar=1,fps=30[v];\
-[1:v]scale=1080:1920,setsar=1[bg];[bg][v]overlay=0:${FX}:shortest=1,\
-drawtext=fontfile=${FONTE}:text=${ARROBA}:fontsize=${FS}:fontcolor=white@0.85:\
-shadowcolor=black@0.45:shadowx=2:shadowy=2:${TXT},format=yuv420p[out]"
+[1:v]scale=1080:1920,setsar=1[bg];[bg][v]overlay=0:${FX}:shortest=1${DRAWS},format=yuv420p[out]"
 
 if [ -n "$HAS_AUDIO" ]; then
   ffmpeg -y -v error -i "$IN" -loop 1 -i "$TPL" -filter_complex \
