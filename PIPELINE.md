@@ -16,6 +16,13 @@ Legenda padrão (exata):
 今回は「神に祝福された、エンターテイメント界の王、XIQUINHASURTADA」についてお届けします！！
 ```
 
+## Templates
+
+- `template.png` → **feed** (lotes agendados das 11h e 17h). É o padrão do `./editar.sh`.
+- `template_teste.png` → **Reels de teste** (Trial Reels): `./editar.sh entrada.mp4 saida.mp4 template_teste.png`.
+  Reel de teste não dá para agendar: publica na hora com `vidiq_instagram_publish_reel` + `trialParams` (graduação MANUAL),
+  só quando o Italo pedir. Vídeos de teste ficam em `videos_teste/` e são registrados em `reels_de_teste` no `fila.json`.
+
 ## Passos
 
 1. `add_repo` italobragioni/xiquinhasurtada (access push), clone `--depth 1` em `/home/claude/xiquinhasurtada`.
